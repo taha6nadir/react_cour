@@ -1,38 +1,203 @@
-.App {
-  text-align: center;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+    font-family: Arial, sans-serif;
+    background-color: #b2fff2;
+    color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.app {
+    min-height: 100vh;
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 80px;
 }
 
-.App-link {
-  color: #61dafb;
+.header img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.header h1 {
+    color: #0db8a9;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 20px;
+}
+
+/* MAIN LAYOUT */
+.main-content {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 65%);
+    gap: 35px;
+    align-items: start;
+}
+
+/* PROFILE */
+.profile {
+    background: white;
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.profile img {
+    display: block;
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid #e5e5e5;
+    margin: 0 auto 30px;
+}
+
+.profile h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.profile hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin-bottom: 30px;
+}
+
+.profile-info p {
+    font-size: 22px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+/* RIGHT SIDE */
+.right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    min-width: 0;
+}
+
+.general-info,
+.other-info {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.general-info h2,
+.other-info h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+/* TABLE */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 22px;
+}
+
+.info-table td {
+    border: 1px solid #ddd;
+    padding: 17px 20px;
+}
+
+.info-table td:first-child {
+    width: 25%;
+    font-weight: bold;
+}
+
+.info-table td:nth-child(2) {
+    width: 45px;
+    text-align: center;
+}
+
+/* OTHER INFO */
+.other-info p {
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 35px 10px 10px;
+    margin-top: auto;
+    font-size: 18px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .app {
+        padding: 20px;
+    }
+
+    .header {
+        margin-bottom: 35px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header p {
+        font-size: 16px;
+    }
+
+    .main-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .right-content {
+        gap: 25px;
+    }
+
+    .profile img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .profile h2 {
+        font-size: 24px;
+    }
+
+    .general-info,
+    .other-info {
+        padding: 20px;
+    }
+
+    .general-info h2,
+    .other-info h2 {
+        font-size: 23px;
+    }
+
+    .info-table {
+        font-size: 16px;
+    }
+
+    .info-table td {
+        padding: 12px 8px;
+    }
+
+    .other-info p {
+        font-size: 16px;
+    }
 }

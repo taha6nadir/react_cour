@@ -1,8 +1,9 @@
-
+import Tst from "./composent/content/profil";
+import './App.css'
 function App() {
   return (
-    <div>
-      
+    <div className="App">
+      <Tst />
     </div>
   );
 }
