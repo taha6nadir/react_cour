@@ -6,7 +6,7 @@ function MainPage() {
     <div className="page-layout">
       <header className="header">
         <h1>Creative Recipe Builder</h1>
-        <RecipeFilter />
+        <RecipeFilter  />
         <button className="btn_creer">Créer une nouvelle recette</button>
       </header>
       <Help />

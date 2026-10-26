@@ -2,7 +2,7 @@ import RecipeItem from "./RecipeItem";
 function RecipeList(){
     return(
         <div className="recipe-list">
-            <RecipeItem />
+            <RecipeItem  />
         </div>
     )
 }

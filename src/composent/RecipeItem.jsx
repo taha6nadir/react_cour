@@ -1,5 +1,5 @@
 import { useState } from "react";
-function RecipeItem() {
+function RecipeItem(props) {
   const [recettes, setrecettes] = useState([
     {
       nom: "mangue",
@@ -33,6 +33,7 @@ function RecipeItem() {
   return (
     <div className="recipe-grid">
       {recettes.map((recette, index) => (
+
         <div key={index} className="contenaire">
           <img src={recette.image} alt="photo" />
           <div className="titre_categ">

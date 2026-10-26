@@ -1,4 +1,4 @@
-function RecipeFilter(props){
+function RecipeFilter(){
     return(
         <div className="recipe-filter">
             <input type="text" placeholder="Rechrcher..."/>
