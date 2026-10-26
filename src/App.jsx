@@ -1,8 +1,9 @@
-import Mainpage from "./composent/MainPage";
 import "./App.css";
+import Recherch from "./composant/recherche";
 function App() {
   return (
     <div>
+      <Recherch />
     </div>
   );
 }
