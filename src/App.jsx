@@ -1,8 +1,9 @@
-import Teste_fetch from './tester_fetch'
+import Navbar from "./composant/navbar";
+
 function App() {
   return (
     <div>
-      <Teste_fetch />
+        <Navbar />
     </div>
   );
 }
