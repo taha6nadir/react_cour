@@ -4,7 +4,7 @@ export function Navbar(){
         <nav>
                 <NavLink to="/" >Accueil</NavLink> <br />
                 <NavLink to="/Students">Étudiants</NavLink> <br />
-                <NavLink to="/Contact">Contact</NavLink>
+                <NavLink to="/Contact/:NADIR">Contact</NavLink>
         </nav>
     )
 }
