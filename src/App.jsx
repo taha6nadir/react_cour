@@ -4,7 +4,7 @@ function App() {
   return (
     <div>
       <TestUeEffect />
-      <TestUseContext></TestUseContext>
+      <TestUseContext />
     </div>
   );
 }
