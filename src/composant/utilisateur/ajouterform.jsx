@@ -1,13 +1,15 @@
 import { useState } from "react";
 import "./ajouterform.css";
+import { useNavigate } from "react-router-dom";
 
-function AjouterForm() {
+function AjouterForm(props) {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
-
+  const navigation=useNavigate()
+  
   return (
     <div className="ajouter-form">
       <div className="form-page-header">
@@ -15,7 +17,7 @@ function AjouterForm() {
           <h2>Créer utilisateur</h2>
           <p>Complétez les informations du nouvel élément.</p>
         </div>
-        <button type="button" className="back-button">
+        <button type="button" className="back-button" onClick={()=>props.setShowForm(false)}>
           ← Retour
         </button>
       </div>
@@ -26,7 +28,10 @@ function AjouterForm() {
           <span className="user-tag">UTILISATEURS</span>
         </div>
 
-        <form className="user-form">
+        <form className="user-form" onSubmit={(e)=>{
+          e.preventDefault
+          props.Enregistrer({name})
+          }}>
           <div className="user-form-grid">
             <div className="field-group">
               <label htmlFor="name">Nom complet <span>*</span></label>
@@ -93,7 +98,7 @@ function AjouterForm() {
           </div>
 
           <div className="user-form-actions">
-            <button type="button" className="cancel-button">
+            <button type="button" className="cancel-button" onClick={()=>props.setShowForm(false)}>
               Annuler
             </button>
             <button type="submit" className="submit-button">

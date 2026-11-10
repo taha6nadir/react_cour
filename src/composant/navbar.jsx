@@ -1,5 +1,5 @@
 import './navbar.css';
-
+import { Link } from 'react-router-dom';
 function Navbar() {
   return (
     <aside className="navbar">
@@ -10,13 +10,13 @@ function Navbar() {
       </div>
 
       <h4>Espace de travail</h4>
-
+      
       <ul>
         <li>
-          <a href="#">
+          <Link to="/">
             <span className="nav-icon">▦</span>
             Dashboard
-          </a>
+          </Link>
         </li>
       </ul>
 
@@ -24,35 +24,35 @@ function Navbar() {
 
       <ul>
         <li>
-          <a href="#">
+          <Link to="/Utilisateurs">
             <span className="nav-icon">♙</span>
             Utilisateurs
             <span className="badge">5</span>
-          </a>
+          </Link>
         </li>
 
         <li>
-          <a href="#">
+          <Link to="/Posts">
             <span className="nav-icon">▤</span>
             Posts
             <span className="badge">5</span>
-          </a>
+          </Link>
         </li>
 
         <li>
-          <a href="#">
+          <Link to='/Commentaires'>
             <span className="nav-icon">☷</span>
             Commentaires
             <span className="badge">5</span>
-          </a>
+          </Link>
         </li>
 
         <li>
-          <a href="#">
+          <Link href="#">
             <span className="nav-icon">✓</span>
             Tâches
             <span className="badge">5</span>
-          </a>
+          </Link>
         </li>
       </ul>
     </aside>

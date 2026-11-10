@@ -1,59 +1,64 @@
-import "./UserList.css";
+import "./UserList.css"
 import AjouterForm from "./ajouterform";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 function Userlist() {
   const [users, setusers] = useState([]);
-
-  function getUsers() {
+  const [filterusersnom,setfilterusersnom]=useState([])
+  const [filtrer,setfiltrer]=useState([])
+  useEffect(()=>{
     const getdata = async () => {
       const response = await fetch(
         "https://jsonplaceholder.typicode.com/users",
       );
-      const userss = await response.json();
-      return userss;
+      const users = await response.json();
+      setfilterusersnom([...users])
+      return users;
     };
-    getdata().then((userss) => setusers(userss));
-  }
+    getdata().then((users) => setusers(users));
 
+  },[])
+  useEffect(()=>{setfilterusersnom([...users])},[users])
+  useEffect(()=>{
+    setfiltrer([...filterusersnom])
+  },[filterusersnom])
   function supprimer(id) {
     setusers(users.filter((user) => user.id !== id));
   }
 
   function setsearchTerm(term) {
-    const filteredUsers = users.filter((user) =>
+    const filtertable = users.filter((user) =>
       user.name.toLowerCase().includes(term.toLowerCase()),
     );
-    setusers(filteredUsers);
+    setfilterusersnom(filtertable);
   }
-
+  
   function setselectTerm(term) {
-    let filteredUsers = [...users];
+    let filteredUsers = [...filterusersnom];
     if (term === "5") {
       filteredUsers = filteredUsers.slice(0, 5);
     } else if (term === "10") {
+
       filteredUsers = filteredUsers.slice(0, 10);
     }
-    setusers(filteredUsers);
+    setfiltrer(filteredUsers);
   }
 
   function setselectnb(term) {
-    let sortedUsers = [...users];
+    let sortedUsers = [...filterusersnom];
     if (term === "ID croissant") {
       sortedUsers.sort((a, b) => a.id - b.id);
     } else if (term === "ID décroissant") {
       sortedUsers.sort((a, b) => b.id - a.id);
     }
-    setusers(sortedUsers);
+    setfiltrer(sortedUsers);
   }
-
-  function resetUsers() {
-    getUsers();
+  function Enregistrer(user){
+    setusers([...users,user])
   }
 
   const [showForm, setShowForm] = useState(false);
   return (
     <div className="users-page">
-      <button onClick={getUsers}>afficher</button>
       <div className="page-header">
         <div>
           <h1>Utilisateurs</h1>
@@ -66,7 +71,7 @@ function Userlist() {
         {showForm && (
           <div className="modal-overlay">
             <div className="ajouter-form">
-              <AjouterForm />
+              <AjouterForm Enregistrer={Enregistrer} setShowForm={setShowForm}/>
             </div>
           </div>
         )}
@@ -91,7 +96,9 @@ function Userlist() {
             <option>ID décroissant</option>
           </select>
 
-          <button className="reset-btn" onClick={resetUsers}>
+          <button className="reset-btn" onClick={()=>{
+            setfilterusersnom([...users])
+          }}>
             Réinitialiser
           </button>
         </div>
@@ -109,7 +116,7 @@ function Userlist() {
             </thead>
 
             <tbody>
-              {users.map((user) => (
+              {filtrer.map((user) => (
                 <tr key={user.id}>
                   <td>
                     <span className="user-id">#{user.id}</span>
