@@ -1,0 +1,37 @@
+.header {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 32px 20px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid #ecdcb8;
+  background: linear-gradient(135deg, #f7eef7 0%, #fbf8fb 50%, #fdf6e8 100%);
+  box-shadow: 0 4px 14px rgba(180, 150, 90, 0.15);
+}
+
+.header-kingdom {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #c9a24b;
+}
+
+.header-title {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 44px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #a0693a, #8e4a9e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-subtitle {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #4a4a5a;
+}

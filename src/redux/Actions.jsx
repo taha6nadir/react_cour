@@ -1,0 +1,2 @@
+export const ADD_POTION='ADD_POTION'
+export const DELETE_POTION='DELETE_POTION'
