@@ -10,6 +10,7 @@ export default function PotionForm() {
   const [prix,setprix]=useState(0)
   const [champsplein,setchampsplein]=useState(false)
   const potions=useSelector((state)=>state.potions)
+  const dispatch=useDispatch()
   function Enregistrer(e){
     e.preventDefault()
     if (nom==""||categorie==''||Rarete==''||prix<=0){
@@ -25,7 +26,7 @@ export default function PotionForm() {
         price:prix,
         favorite:false
       }
-      useDispatch({
+      dispatch({
         type:ADD_POTION,
         payload:obj
       })    

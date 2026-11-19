@@ -1,5 +1,5 @@
 import { ADD_POTION } from "./Actions";
-
+import { DELETE_POTION } from "./Actions";
 const initialState = {
   potions: [
     {
@@ -32,9 +32,11 @@ function reducer(state=initialState,action){
   switch(action.type){
     case ADD_POTION:
       return  ({potions:[...state.potions,action.payload]})
+    case DELETE_POTION:
+      return({potions:state.potions.filter((potion)=>potion.id!==action.payload)})
     default:
       return state;
   }
-  
+
 }
 export default reducer
