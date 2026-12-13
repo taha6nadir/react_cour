@@ -1,19 +1,23 @@
 import "./SummaryCards.css";
+import { useSelector } from "react-redux";
 
 export default function SummaryCards() {
+  const budget=useSelector((state)=>state.budget.budget)
+  const expences=useSelector((state)=>state.expences.expences)
+  const montantexpences=expences.reduce((sum,expence)=>{return sum+expence.montant},0)
   return (
-    <div class="wrapper">
-      <div class="card budget">
+    <div className="wrapper">
+      <div className="card budget">
         <span>💰 Budget</span>
-        <span>0 DH</span>
+        <span>{budget} DH</span>
       </div>
-      <div class="card depenses">
+      <div className="card depenses">
         <span>💸 Dépenses</span>
-        <span>0 DH</span>
+        <span>{montantexpences} DH</span>
       </div>
-      <div class="card ecart">
+      <div className="card ecart">
         <span>⚖️ Écart</span>
-        <span>0 DH</span>
+        <span>{budget-montantexpences} DH</span>
       </div>
     </div>
   );

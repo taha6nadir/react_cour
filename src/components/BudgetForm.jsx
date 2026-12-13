@@ -1,9 +1,13 @@
 import { useState } from "react"
+import { useDispatch } from "react-redux"
+import { addbudget } from "./features/budgetslice"
 
 export function BudgetForm(){
+    const dispatch=useDispatch()
     const [budget,setbudget]=useState(0)
-    function Enregistrer(){
-
+    function Enregistrer(e){
+        e.preventDefault()
+        dispatch(addbudget(budget))
     }
     return(
         <div>

@@ -1,13 +1,231 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #171923;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root > div {
+  display: grid;
+  grid-template-columns: 317px minmax(0, 1fr);
+  grid-template-rows: auto 96px minmax(128px, auto) minmax(178px, 1fr);
+  gap: 20px;
+  min-height: 100vh;
+  padding: 18px 20px 16px;
+  background: #f4f6fb;
+}
+
+#root h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5146e8;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#root br {
+  display: none;
+}
+
+.wrapper {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.wrapper + div {
+  grid-column: 1;
+  grid-row: 3;
+  height: 128px;
+  min-width: 0;
+  padding: 21px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(32, 42, 68, 0.08);
+}
+
+.wrapper + div form,
+#root > div > form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 178px;
+}
+
+.wrapper + div input,
+#root > div > form input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #dedfe5;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #333746;
+  font-size: 14px;
+}
+
+.wrapper + div input:focus,
+#root > div > form input:focus {
+  border-color: #6764f4;
+  box-shadow: 0 0 0 3px rgba(103, 100, 244, 0.14);
+}
+
+.wrapper + div button,
+#root > div > form > button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 11px;
+  background: #6663f2;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.wrapper + div button,
+#root > div > form > button,
+.expenses-table button {
+  font-size: 0;
+}
+
+.wrapper + div button::after,
+#root > div > form > button::after,
+.expenses-table button::after {
+  font-size: 14px;
+}
+
+.wrapper + div button::after {
+  content: "Ajouter Budget";
+}
+
+#root > div > form > button::after {
+  content: "Ajouter dépense";
+}
+
+.wrapper + div button:hover,
+#root > div > form > button:hover {
+  background: #514de0;
+}
+
+.wrapper + div button:active,
+#root > div > form > button:active {
+  transform: translateY(1px);
+}
+
+#root > div > form {
+  grid-column: 1;
+  grid-row: 4;
+  position: relative;
+  min-width: 0;
+  padding: 21px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(32, 42, 68, 0.08);
+  font-size: 13px;
+}
+
+.table-container {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+  min-width: 0;
+  overflow: auto;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(32, 42, 68, 0.06);
+}
+
+.expenses-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.expenses-table th,
+.expenses-table td {
+  padding: 13px 14px;
+  border: 1px solid #fff;
+}
+
+.expenses-table th {
+  background: #eef1ff;
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.expenses-table button::after {
+  content: "Supprimer";
+}
+
+.expenses-table td {
+  border-color: #edf0f6;
+  font-size: 14px;
+}
+
+.expenses-table button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c43b45;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.expenses-table button:hover {
+  background: #ffe0e2;
+}
+
+@media (max-width: 760px) {
+  #root > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(260px, 1fr);
+    gap: 16px;
+    padding: 18px 16px;
+  }
+
+  #root h1,
+  .wrapper,
+  .wrapper + div,
+  #root > div > form,
+  .table-container {
+    grid-column: 1;
+  }
+
+  #root h1 {
+    grid-row: 1;
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .wrapper {
+    grid-row: 2;
+  }
+
+  .wrapper + div {
+    grid-row: 3;
+  }
+
+  #root > div > form {
+    grid-row: 4;
+    min-height: 158px;
+  }
+
+  .table-container {
+    grid-row: 5;
+  }
 }

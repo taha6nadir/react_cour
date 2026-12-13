@@ -1,12 +1,50 @@
-* { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
-    .wrapper { display: flex; gap: 26px; padding: 16px; background: #f6f7fb; }
-    .card {
-      flex: 1; height: 118px; border: 4px solid; border-radius: 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #fff; font-size: 20px; font-weight: 700; line-height: 1.2;
-    }
-    .budget   { background: #7078ff; border-color: #8a3ffc; }
-    .depenses { background: #fb9345; border-color: #f26b0d; }
-    .ecart    { background: #5cf59c; border-color: #2fdc7b; }
-    @media (max-width: 600px) { .wrapper { flex-direction: column; } }
+.wrapper {
+  display: flex;
+  gap: 20px;
+  min-width: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 96px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.budget {
+  border-color: #8a3ffc;
+  background: #7078ff;
+}
+
+.depenses {
+  border-color: #f26b0d;
+  background: #fb9345;
+}
+
+.ecart {
+  border-color: #2fdc7b;
+  background: #5cf59c;
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    flex: none;
+    height: 78px;
+  }
+}

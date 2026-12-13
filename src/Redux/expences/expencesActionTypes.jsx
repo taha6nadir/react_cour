@@ -1,1 +1,0 @@
-export default ADD_EXPENSES="ADD_EXPENSES"
