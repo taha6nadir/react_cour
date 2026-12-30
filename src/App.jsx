@@ -2,7 +2,7 @@
 import SummaryCards from "./components/SummaryCards";
 import { Header } from "./components/Header";
 import { BudgetForm } from "./components/BudgetForm";
-import ExpenceForm from "./components/expenceForm";
+import ExpenceForm from "./components/ExpenceForm";
 import ExpenceTable from './components/ExpenseTable'
 function App() {
   return (
